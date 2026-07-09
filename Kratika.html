@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Small Question</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        h2 {
+            color: #d90429;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            color: #2b2d42;
+            font-size: 2.5rem;
+            margin-top: 0;
+            font-style: italic;
+        }
+
+        .description {
+            color: #6c757d;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 100px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ef233c;
+            color: white;
+            box-shadow: 0 5px 15px rgba(239, 35, 60, 0.4);
+        }
+
+        #yesBtn:active {
+            transform: scale(0.95);
+        }
+
+        #noBtn {
+            background-color: white;
+            color: #2b2d42;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: absolute;
+            transition: all 0.2s ease;
+        }
+
+        .hint {
+            margin-top: 30px;
+            font-style: italic;
+            color: #ef233c;
+            font-size: 0.9rem;
+            min-height: 20px;
+        }
+
+        /* Success Screen Styles */
+        .hidden {
+            display: none !important;
+        }
+
+        .success-gif {
+            width: 200px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Proposal Card -->
+    <div class="container" id="proposalCard">
+        <h2>A Small Question</h2>
+        <h1>Will you be mine, Kratika?</h1>
+        <p class="description">
+            There's only one honest answer here — the other one's a little shy and won't sit still long enough to be picked.
+        </p>
+
+        <div class="btn-group">
+            <button id="yesBtn" onclick="showSuccess()">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+
+        <div class="hint" id="hintText">psst — try clicking "No"</div>
+    </div>
+
+    <!-- Celebration Card -->
+    <div class="container hidden" id="successCard">
+        <h2>It's Official!</h2>
+        <h1>Yes it is! ❤️</h1>
+        <p class="description">Consider this Yes notarized.</p>
+        
+        <!-- Using a cute placeholder cat gif -->
+        <img class="success-gif" src="https://media.tenor.com/79_u9bHwa3MAAAAi/cat-kiss.gif" alt="Cute Cat Kiss">
+        
+        <h1 style="font-size: 1.8rem; margin-top: 10px;">*Muah*</h1>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const hintText = document.getElementById('hintText');
+        const btnGroup = document.querySelector('.btn-group');
+
+        const phrases = [
+            "you're kidding, right? 🤨",
+            "not an option today, sorry 💖",
+            "that button's just for decoration.",
+            "the universe wants you to click yes.",
+            "nice try — say yes. 😉"
+        ];
+        
+        let phraseIndex = 0;
+
+        // Function to move the "No" button randomly inside the button group container
+        function moveNoButton() {
+            const containerWidth = btnGroup.clientWidth;
+            const containerHeight = btnGroup.clientHeight;
+            const btnWidth = noBtn.clientWidth;
+            const btnHeight = noBtn.clientHeight;
+
+            // Calculate max safe boundaries so it doesn't leave the designated area
+            const maxX = containerWidth - btnWidth;
+            const maxY = containerHeight - btnHeight;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+
+            // Cycle through the funny hint messages
+            hintText.innerText = phrases[phraseIndex];
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+        }
+
+        // Move on hover (desktop) and touch (mobile)
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents accidental click triggering on mobile
+            moveNoButton();
+        });
+
+        function showSuccess() {
+            document.getElementById('proposalCard').classList.add('hidden');
+            document.getElementById('successCard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
